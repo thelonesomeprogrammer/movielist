@@ -46,6 +46,19 @@ Covers:
 
 **Read this to ensure**: Your code is consistent with project standards.
 
+### 📝 [DOC_STYLE_GUIDE.md](./DOC_STYLE_GUIDE.md)
+**Documentation standards and lifecycle management**
+
+Covers:
+- Documentation philosophy and goals
+- Documentation lifecycle (`_S.md`, `_L.md`, `_A.md` conventions)
+- File naming conventions
+- Writing style and formatting standards
+- Code example best practices
+- Maintenance and archival guidelines
+
+**Read this before**: Writing or updating any documentation.
+
 ## For AI Agents
 
 If you're an AI agent working on this codebase, start with the root-level **[CLAUDE.md](/CLAUDE.md)** file, which provides:
@@ -93,24 +106,136 @@ Our documentation follows these principles:
 4. **Accessible**: Written for both humans and AI agents
 5. **Maintainable**: Updated alongside code changes
 
+## Documentation Lifecycle
+
+All documentation in this project follows a lifecycle management system using file suffixes to indicate the document's intended lifespan and status.
+
+### Naming Conventions
+
+**IMPORTANT**: All documentation created in the `docs/` directory **MUST** use the appropriate lifecycle suffix:
+
+#### Short-Lived Documentation (`_S.md`)
+
+Use for **temporary** documentation that will be archived or deleted after completion:
+
+```
+feature-implementation-plan_S.md
+bug-investigation-notes_S.md
+migration-checklist_S.md
+experiment-results_S.md
+```
+
+**When to use**:
+- Task-specific planning documents
+- Bug investigation notes
+- Feature implementation plans
+- Experiment documentation
+- Migration or deployment checklists
+- Temporary reference material
+
+**Lifecycle**: Create → Use → Archive (rename to `_A.md`) or Delete when complete
+
+#### Long-Lived Documentation (`_L.md`)
+
+Use for **permanent** or **semi-permanent** documentation that will be maintained over time:
+
+```
+API_REFERENCE_L.md
+deployment-guide_L.md
+testing-strategy_L.md
+troubleshooting_L.md
+```
+
+**When to use**:
+- Core reference documentation
+- API documentation
+- Architecture and design docs
+- Development guides
+- Style guides
+- Operational procedures
+
+**Lifecycle**: Create → Maintain and update continuously → Keep indefinitely
+
+#### Archived Documentation (`_A.md`)
+
+Use for documentation that is **no longer actively used** but kept for reference:
+
+```
+completed-migration_A.md
+old-api-v1_A.md
+deprecated-feature_A.md
+experiment-failed-approach_A.md
+```
+
+**When to use**:
+- Completed short-lived documentation
+- Deprecated feature documentation
+- Superseded guides
+- Failed experiments (kept for learning)
+- Historical decisions
+
+**Lifecycle**: Add archival notice → Rename with `_A.md` suffix → Keep for historical reference
+
+### Core Documentation Exception
+
+Root-level and primary documentation files may **optionally** omit the `_L.md` suffix:
+- `CLAUDE.md` (implicitly long-lived)
+- `README.md` (implicitly long-lived)
+- `ARCHITECTURE.md` (could be `ARCHITECTURE_L.md`)
+- `DEVELOPMENT.md` (could be `DEVELOPMENT_L.md`)
+- `STYLE_GUIDE.md` (could be `STYLE_GUIDE_L.md`)
+
+### Quick Reference
+
+| Suffix | Type | Purpose | Example |
+|--------|------|---------|---------|
+| `_S.md` | Short-lived | Temporary docs for specific tasks | `migration-plan_S.md` |
+| `_L.md` | Long-lived | Permanent reference documentation | `API_REFERENCE_L.md` |
+| `_A.md` | Archived | Historical/completed documentation | `old-deployment_A.md` |
+| *(none)* | Core | Root-level core documentation only | `CLAUDE.md`, `README.md` |
+
+**See [DOC_STYLE_GUIDE.md](./DOC_STYLE_GUIDE.md) for complete details on documentation standards.**
+
 ## Contributing to Documentation
 
-When updating documentation:
+When creating or updating documentation:
 
-1. **Keep it current**: Update docs when changing functionality
-2. **Be specific**: Provide concrete examples, not abstract concepts
-3. **Use code examples**: Show, don't just tell
-4. **Update version date**: Change "Last Updated" at the bottom of files
-5. **Follow the style guide**: Apply the same standards to documentation
+### Required Steps
+
+1. **Choose the correct location**: Always write documentation in the `docs/` directory
+2. **Use appropriate lifecycle suffix**:
+   - `_S.md` for short-lived/temporary docs
+   - `_L.md` for long-lived/permanent docs
+   - `_A.md` for archived docs
+3. **Follow the documentation style guide**: See [DOC_STYLE_GUIDE.md](./DOC_STYLE_GUIDE.md)
+4. **Keep it current**: Update docs when changing functionality
+5. **Be specific**: Provide concrete examples, not abstract concepts
+6. **Use code examples**: Show, don't just tell
+7. **Update version date**: Change "Last Updated" at the bottom of files
 
 ### Documentation Standards
 
-- Use **Markdown** for all documentation
-- Include **code examples** with syntax highlighting
-- Add **table of contents** for long documents
-- Use **✅ Good / ❌ Bad** examples to show best practices
-- Keep lines under 100 characters when possible
-- Use **emoji sparingly** (only for visual navigation aids)
+**Read [DOC_STYLE_GUIDE.md](./DOC_STYLE_GUIDE.md) for complete guidelines.**
+
+Key standards:
+- **Location**: All documentation must be in `docs/` directory
+- **Naming**: Use lifecycle suffixes (`_S.md`, `_L.md`, `_A.md`)
+- **Format**: Use Markdown with proper structure
+- **Examples**: Include code examples with syntax highlighting
+- **Structure**: Add table of contents for long documents
+- **Style**: Use **✅ Good / ❌ Bad** examples for best practices
+- **Brevity**: Keep lines under 100 characters when possible
+- **Emoji**: Use sparingly (only for visual navigation aids)
+
+### Before Committing Documentation
+
+- [ ] File is in `docs/` directory (or root for core docs)
+- [ ] File has appropriate lifecycle suffix
+- [ ] Document follows [DOC_STYLE_GUIDE.md](./DOC_STYLE_GUIDE.md)
+- [ ] Code examples are complete and tested
+- [ ] All links work correctly
+- [ ] Metadata footer is updated
+- [ ] Commit message follows format: `docs: [description]`
 
 ## Additional Resources
 

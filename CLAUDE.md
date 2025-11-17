@@ -13,6 +13,8 @@ This document provides comprehensive guidance for AI agents (like Claude) workin
 - [Testing Guidelines](#testing-guidelines)
 - [Deployment](#deployment)
 - [Troubleshooting](#troubleshooting)
+- [AI Agent Best Practices](#ai-agent-best-practices)
+  - [Documentation Guidelines for AI Agents](#documentation-guidelines-for-ai-agents)
 
 ## Project Overview
 
@@ -380,6 +382,26 @@ When working on this codebase as an AI agent:
 8. **Use the TodoWrite tool** to track multi-step tasks
 9. **Commit and push changes** when tasks are complete
 10. **Ask for clarification** when requirements are ambiguous
+
+### Documentation Guidelines for AI Agents
+
+When creating or updating documentation:
+
+1. **Always write documentation in the `docs/` directory** (except for root-level core docs like `CLAUDE.md`, `README.md`)
+2. **Use lifecycle suffixes** for all documentation files:
+   - `_S.md` - Short-lived docs (temporary, task-specific)
+   - `_L.md` - Long-lived docs (permanent reference material)
+   - `_A.md` - Archived docs (historical, no longer active)
+3. **Follow the documentation style guide** in `docs/DOC_STYLE_GUIDE.md`
+4. **Include proper structure**: Title, description, table of contents, metadata footer
+5. **Archive completed short-lived docs**: Rename `*_S.md` → `*_A.md` when task is complete
+
+**Examples**:
+- Creating task plan: `docs/feature-x-implementation_S.md`
+- Creating API reference: `docs/api/endpoints_L.md`
+- Archiving completed task: Rename to `feature-x-implementation_A.md`, add archival notice
+
+See `docs/README.md` and `docs/DOC_STYLE_GUIDE.md` for complete documentation standards.
 
 ## Additional Resources
 
